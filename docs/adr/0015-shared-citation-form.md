@@ -1,6 +1,6 @@
 # 0015. One citation form across the shared model
 
-- Status: Proposed (2026-11-11; renumbered from 0011 on 2026-11-24, after AKS ADR 0011 was taken)
+- Status: Accepted (2026-12-03). Proposed 2026-11-11; renumbered from 0011 on 2026-11-24, after AKS ADR 0011 was taken
 - Date: 2026-11-11
 - Refines: ontology steering, "Modeling patterns → Provenance"
 - Related: AKS ADR 0005 (one model, many apps), AKS ADR 0006 (shared pins), AOC-DFO Amendment 002 (B1, OQ-1)

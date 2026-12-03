@@ -66,7 +66,7 @@ Notes on the current pins:
 - **Time:** relationships that change (assignment, reporting line, portfolio membership, funding)
   are n-ary nodes with `validFrom` and `validTo`. Never state structure without a validity interval.
 - **Provenance:** each source version is its own named graph described with PROV-O. Each claim links
-  to the OKF section anchor it came from. Citation form (AKS ADR 0015, proposed): terms cite with
+  to the OKF section anchor it came from. Citation form (AKS ADR 0015): terms cite with
   `dcterms:source`, individuals and claims with `prov:wasDerivedFrom`, both to
   `<base>/source/<id>#<anchor>`; no separate anchor property.
 - **Echelons:** L0 U.S. Government, L1 DoD, L2 Department of the Air Force, L3 Portfolio, L4 Program
