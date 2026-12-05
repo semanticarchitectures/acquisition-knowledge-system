@@ -60,6 +60,9 @@ Notes on the current pins:
 - Reuse **ENSIM's org-doctrine schema** names where they exist (Organization, Role, C2Node,
   DoctrineProcess, Decision), so the real enterprise and the simulated one are described alike and
   evaluation compares like with like. Record any divergence in an ADR.
+- **Each component mints IRIs only for its own names** (ADR 0016). A component whose model is not RDF
+  publishes a JSON-LD `@context` and a small vocabulary under its own w3id namespace; consumers align
+  to those IRIs and never mint IRIs for another component's names. ENSIM's is `https://w3id.org/ensim/`.
 
 ## Modeling patterns
 
