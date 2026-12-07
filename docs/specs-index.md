@@ -6,9 +6,9 @@
 | [kb-mcp-contract](../.kiro/specs/kb-mcp-contract/requirements.md) | One MCP contract for every KB consumer | Knowledge base, ENCAP | Draft |
 | [decision-traces](../.kiro/specs/decision-traces/requirements.md) | Context graph: decision trace schema and capture paths | Knowledge base, Aircrew-LangChain, ENSIM | Tasks approved (2026-11-11); in progress |
 | [ensim-acquisition-missions](../.kiro/specs/ensim-acquisition-missions/requirements.md) | Acquisition mission set for evaluation | ENSIM | Draft (requirements only) |
-| [aoc-dfo](https://github.com/semanticarchitectures/aoc-dfo/tree/main/.kiro/specs/aoc-dfo) (in component repo) | AOC data flow ontology, mission-thread layer, KB alignment target | AOC-DFO | Design approved (v1.1 requirements 2026-10-24; design and tasks 2026-11-11); Phase 0 scaffolding done |
+| [aoc-dfo](https://github.com/semanticarchitectures/aoc-dfo/tree/main/.kiro/specs/aoc-dfo) (in component repo) | AOC data flow ontology, mission-thread layer, KB alignment target | AOC-DFO | In progress (v1.1 requirements 2026-10-24; design and tasks 2026-11-11); 36 of 64 tasks done, Phases 1–5 built (2026-12-06) |
 | [simulation-interface](../.kiro/specs/simulation-interface/requirements.md) | D2 simulation interface: HLA transport + C2SIM-shaped JSON envelope (ADR 0012) | ENSIM, GMNS, Turnpoint, Aircrew-LangChain | Draft |
-| [security-labeled-traffic](../.kiro/specs/security-labeled-traffic/requirements.md) | Label/policy/CDS engine + public US Govt configuration; lattice-then-ABAC, two-entity review (AKS ADR 0013) | GMNS, AOC-DFO, ENCAP | Design approved (2026-11-22); tasks in review |
+| [security-labeled-traffic](../.kiro/specs/security-labeled-traffic/requirements.md) | Label/policy/CDS engine + public US Govt configuration; lattice-then-ABAC, two-entity review (AKS ADR 0013) | GMNS, AOC-DFO, ENCAP | Design approved (2026-11-22); tasks merged 2026-11-24 (PR #10); build not started |
 
 Statuses: Draft, Requirements approved, Design approved, In progress, Done, Moved (with link).
 

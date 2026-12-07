@@ -3,7 +3,7 @@
 - Baseline: [integrated plan](integrated-plan.md), commit `38ff131` (tag `plan-baseline-2026-10-26` to be added from your machine)
 - Capacity: Kevin at half time, directing AI coding agents. Working rule (2026-11-08): at most about
   three unmerged results waiting for review, and a standing weekly review session
-- Updated: 2026-11-24
+- Updated: 2026-12-07
 
 The baseline dates never change. **Forecast** is the current best estimate; **status** is one of
 On track, At risk, Late, Done. Each weekly update adds a log entry and revises the tables.
@@ -12,8 +12,8 @@ On track, At risk, Late, Done. Each weekly update adds a log entry and revises t
 
 | ID | Milestone | Baseline | Forecast | Status | Note |
 | --- | --- | --- | --- | --- | --- |
-| D0 | Foundations aligned | 2026-11-30 | 2026-11-30 | Done | Architecture settled: ADRs 0001–0013 Accepted; spec/ADR conventions unified (PR #3); simulation-interface and security-labeled-traffic specs written. Foundry (ADR 0014, Proposed) moved out of D0 to the D2/D3 backlog (2026-11-24); AOC-DFO restart is a D1 item |
-| D1 | The AI-built enterprise, running | 2027-03-31 | 2027-04-30 | At risk | Aircrew-LangChain Phase 1 merged 2026-11-11 (108 tests pass on main); Phase 2 unblocked; ENSIM audit and ENCAP Phase 2 gate not begun; AOC-DFO Phases 1–4 not started (the near-term schedule risk) |
+| D0 | Foundations aligned | 2026-11-30 | 2026-11-30 | Done | Closed 2026-11-24. Architecture settled: ADRs 0001–0013 Accepted at closure, plus AKS ADR 0015 (citation form, 2026-12-03) and AKS ADR 0016 (component-owned IRIs, 2026-12-05) since; spec/ADR conventions unified (PR #3); simulation-interface and security-labeled-traffic specs written. Foundry (ADR 0014, Proposed) moved out of D0 to the D2/D3 backlog (2026-11-24); AOC-DFO restart is a D1 item |
+| D1 | The AI-built enterprise, running | 2027-03-31 | 2027-04-30 | At risk | AOC-DFO Phases 1–5 built and merged 2026-11-24 to 2026-12-06 (36 of 64 tasks); three review gates wait. Aircrew-LangChain Phase 2, the ENSIM realism audit and the ENCAP Phase 2 gate not begun (no commits since 2026-11-11): **now the near-term risk** |
 | D2 | At scale, over a realistic network | 2027-08-31 | 2027-12-15 | At risk | Simulation interface **decided (ADR 0012) and specced** — HLA transport + C2SIM-shaped JSON envelope; `simulation-interface` spec Draft. Python port **deferred** (GMNS A3 / ADR 0011): MATLAB authoritative; risk shifts to native MATLAB UCI/C2SIM and the component adapters |
 | D3 | AI in the enterprise | 2027-12-15 | 2028-03-31 | At risk | Follows D2 |
 | D4 | Plan to AOC over a degraded network | 2028-05-31 | 2028-08-31 | At risk | Follows D3 |
@@ -46,10 +46,11 @@ Forecasts past D1 reflect the three-stream rule at half time, which the baseline
 
 | Stream | Component | Baseline window | State |
 | --- | --- | --- | --- |
-| AOC-DFO Phases 1–4 | AOC-DFO | 2026-10-26 to 2026-12-31 | Behind: ~8 of 64 tasks (Phase 0) as of last check; Phases 1–4 not started. **The near-term schedule risk.** |
-| Aircrew-LangChain Phase 2 | Aircrew-LangChain | 2026-11-01 to 2026-12-31 | Unblocked (Phase 1 merged 2026-11-11, 108 tests pass); decision-trace tasks 1–5 land here |
-| Simulation-interface build-out | Umbrella + ENSIM/GMNS/Turnpoint/Aircrew | from 2026-11-18 | Spec Draft; component adapters (ENSIM sim-services, GMNS federate shim, Python adapters) next |
-| Security-labeled-traffic build-out | GMNS + umbrella/AOC-DFO/ENCAP | from 2026-11-22 | Tasks merged 2026-11-24 (PR #10); GMNS ICAM enforcement + label schema next |
+| AOC-DFO Phases 1–4 | AOC-DFO | 2026-10-26 to 2026-12-31 | Built ahead of the window: 36 of 64 tasks; Phases 1–5 merged 2026-11-24 to 2026-12-06 (Phase 2 gate 2.7 approved 2026-12-05). Left in the window: 1.7 (earlier joint-pub editions, in progress) and review gates 3.7, 4.6; gate 5.7 also waits. Next: Phases 6–9 |
+| Aircrew-LangChain Phase 2 | Aircrew-LangChain | 2026-11-01 to 2026-12-31 | Not started: unblocked since 2026-11-11, no commits since; decision-trace tasks 1–5 land here. **The near-term schedule risk** (window ends 2026-12-31) |
+| Simulation-interface build-out | Umbrella + ENSIM/GMNS/Turnpoint/Aircrew | from 2026-11-18 | Spec Draft; component adapters (ENSIM sim-services, GMNS federate shim, Python adapters) next; none started as of 2026-12-07 |
+| Security-labeled-traffic build-out | GMNS + umbrella/AOC-DFO/ENCAP | from 2026-11-22 | Tasks merged 2026-11-24 (PR #10); GMNS ICAM enforcement + label schema next; no GMNS commits since 2026-11-14 |
+| Component IRIs (AKS ADR 0016) | ENSIM, AOC-DFO | from 2026-12-05 | ENSIM vocabulary published on GitHub Pages (ENSIM #2, 2026-12-06); `w3id.org/ensim/` redirect not resolving as of 2026-12-07; AOC-DFO `aoc-align` maps to ENSIM's IRIs (AOC-DFO #18) |
 
 ## Log
 
@@ -198,3 +199,28 @@ Forecasts past D1 reflect the three-stream rule at half time, which the baseline
   the merged ADR 0011 and is renumbered to **AKS ADR 0015** (PR #1), still Proposed.
 - **Next:** AOC-DFO Phase 1 — the near-term schedule risk (~8 of 64 tasks; Phases 1–4 window ends
   2026-12-31).
+
+### Week of 2026-11-30 (update 2026-12-07)
+
+- **AOC-DFO is no longer the near-term risk.** It went from 8 to 36 of 64 tasks: Phase 1 merged
+  2026-11-24 (AOC-DFO #1); corpus follow-ups and the Phase 2 doctrine layer 2026-12-03 to 05 (#2–#14, Amendments 004–007,
+  gate 2.7 approved by Kevin 2026-12-05); Phases 3, 4 and 5 2026-12-05 (#15–#17, Amendments
+  008–010); task 5.3, `aoc-align` with SKOS mappings to ENSIM's IRIs, 2026-12-06 (#18). Task 4.4 was
+  removed earlier by Amendment 001 and is not counted. The Phases 1–4 window (to 2026-12-31) has
+  three items left: 1.7 (earlier joint-pub editions, in progress) and review gates 3.7 and 4.6.
+- **Review is the constraint again.** AOC-DFO review gates 3.7, 4.6 and 5.7 each have a packet
+  (2026-12-05) waiting: three results, the limit set on 2026-11-08.
+- **Accepted:** AKS ADR 0015, one citation form across the shared model (PR #1, 2026-12-03), and
+  AKS ADR 0016, each component mints IRIs only for its own names (PR #13, 2026-12-05).
+- **ENSIM acted on AKS ADR 0016:** it publishes its org-doctrine vocabulary (11 classes, 64
+  properties) and a JSON-LD context, generated from its JSON Schema, on GitHub Pages (ENSIM #2,
+  2026-12-06). The Pages site loads as of 2026-12-07. The `w3id.org/ensim/` redirect is drafted in
+  ENSIM's `docs/w3id/` and does not resolve yet; `w3id.org/aoc-dfo/` resolves to AOC-DFO's Pages site.
+- **No commits** since 2026-11-24 on ENCAP, Aircrew-LangChain or Turnpoint (last 2026-11-11) or GMNS
+  (last 2026-11-14). So Aircrew-LangChain Phase 2, the ENSIM realism audit, the ENCAP Phase 2 gate,
+  the simulation-interface adapters and the GMNS security-labeled-traffic work have not started.
+- **Forecasts unchanged.** D1 stays At risk at 2027-04-30: AOC-DFO v1.0 is now ahead, but three of
+  D1's other four inputs (Aircrew-LangChain Phase 2, ENSIM realism audit, ENCAP Phases 2–3) have not
+  started.
+- **Next:** clear the three AOC-DFO review gates, then start Aircrew-LangChain Phase 2 (window ends
+  2026-12-31) as the third active stream.
