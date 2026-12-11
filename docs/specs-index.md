@@ -6,9 +6,9 @@
 | [kb-mcp-contract](../.kiro/specs/kb-mcp-contract/requirements.md) | One MCP contract for every KB consumer | Knowledge base, ENCAP | Draft |
 | [decision-traces](../.kiro/specs/decision-traces/requirements.md) | Context graph: decision trace schema and capture paths | Knowledge base, Aircrew-LangChain, ENSIM | Tasks approved (2026-11-11); in progress |
 | [ensim-acquisition-missions](../.kiro/specs/ensim-acquisition-missions/requirements.md) | Acquisition mission set for evaluation | ENSIM | Draft (requirements only) |
-| [aoc-dfo](https://github.com/semanticarchitectures/aoc-dfo/tree/main/.kiro/specs/aoc-dfo) (in component repo) | AOC data flow ontology, mission-thread layer, KB alignment target | AOC-DFO | Design approved (v1.1 requirements 2026-10-24; design and tasks 2026-11-11); Phase 0 scaffolding done |
+| [aoc-dfo](https://github.com/semanticarchitectures/aoc-dfo/tree/main/.kiro/specs/aoc-dfo) (in component repo) | AOC data flow ontology, mission-thread layer, KB alignment target | AOC-DFO | In progress: 54 of 64 tasks, Phases 1–9 merged (through 2026-12-06); Phases 1–5 plus mission-thread layer (Phase 9) landed |
 | [simulation-interface](../.kiro/specs/simulation-interface/requirements.md) | D2 simulation interface: HLA transport + C2SIM-shaped JSON envelope (ADR 0012) | ENSIM, GMNS, Turnpoint, Aircrew-LangChain | Draft |
-| [security-labeled-traffic](../.kiro/specs/security-labeled-traffic/requirements.md) | Label/policy/CDS engine + public US Govt configuration; lattice-then-ABAC, two-entity review (AKS ADR 0013) | GMNS, AOC-DFO, ENCAP | Design approved (2026-11-22); tasks in review |
+| [security-labeled-traffic](../.kiro/specs/security-labeled-traffic/requirements.md) | Label/policy/CDS engine + public US Govt configuration; lattice-then-ABAC, two-entity review (AKS ADR 0013) | GMNS, AOC-DFO, ENCAP | Tasks approved (PR #10 merged 2026-11-24); open gap: R6.1 producer side (join-label derived outputs) has no GMNS task yet |
 
 Statuses: Draft, Requirements approved, Design approved, In progress, Done, Moved (with link).
 
@@ -31,4 +31,5 @@ Statuses: Draft, Requirements approved, Design approved, In progress, Done, Move
 | [0013](adr/0013-security-labeled-traffic-and-cross-domain-solutions.md) | Security-labeled traffic streams and Cross Domain Solutions (representative, public) | Accepted |
 | [0014](adr/0014-palantir-foundry-integration.md) | Palantir Foundry as an operator-facing consumer of simulation data | Proposed |
 | [0015](adr/0015-shared-citation-form.md) | One citation form across the shared model | Accepted |
+| [0016](adr/0016-component-owned-iris.md) | Each component mints IRIs only for its own names | Accepted |
 | [0016](adr/0016-component-owned-iris.md) | Each component mints IRIs only for its own names | Accepted |
