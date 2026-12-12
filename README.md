@@ -30,32 +30,49 @@ component), with purpose-built apps and agents on top. One demonstration thread 
 
 ## Components
 
-| Component | Role | Status (2026-10-25) | Repo |
+Status reviewed against each component repo's `main` on 2026-12-12. Detail and history:
+[docs/progress.md](docs/progress.md).
+
+| Component | Role | Status (2026-12-12) | Repo |
 | --- | --- | --- | --- |
-| Knowledge base (`pokb`, working name) | Corpus and knowledge/context graph | Spec only; critical path | TBD |
-| ENCAP | Runtime: synthesis, index, operating model, agents, console | OKF format and synthesis agent built; Phase 2 gate in progress | [encap](https://github.com/semanticarchitectures/encap) |
-| AOC-DFO | AOC data-flow ontology; KB alignment target; AOC side of the far-horizon interface | Requirements approved; Phase 0 done | [aoc-dfo](https://github.com/semanticarchitectures/aoc-dfo) |
-| ENSIM | Test enterprise for evaluation | Missions 1–3 modeled; Mission 1 runs | [ENSIM](https://github.com/semanticarchitectures/ENSIM) |
-| Aircrew-LangChain | LangGraph agents; first decision-trace host | Baseline done; Phase 1 next | [Aircrew-LangChain](https://github.com/semanticarchitectures/Aircrew-LangChain) |
-| Turnpoint | Mission planning tool agents call over MCP; unmanned planning next | Phases 1–3 done | [turnpoint](https://github.com/semanticarchitectures/turnpoint) |
-| GMNS | Network transport and C2 messaging testbed (UCI, planned C2SIM) | MATLAB authoritative; UCI/C2SIM built natively (ADR 0011); Python port deferred | [GlobalMobileNetworkSim](https://github.com/semanticarchitectures/GlobalMobileNetworkSim) |
+| Knowledge base (`pokb`, working name) | Corpus and knowledge/context graph | Spec only (`knowledge-base-prototype`, `kb-mcp-contract` Draft); no repo yet. Critical path for D3 | TBD |
+| ENCAP | Runtime: synthesis, index, operating model, agents, console | Pre-alpha. Phase 1 (OKF format) and Phase 2 synthesis agent built with a competency-question gate run (Sept 2026); Phase 2 gate not closed. No build work since 2026-09-20 | [encap](https://github.com/semanticarchitectures/encap) |
+| AOC-DFO | AOC data-flow ontology; KB alignment target; AOC side of the far-horizon interface | **0.1.0 ready** (changelog 2026-12-10): Phases 1–9 merged, 58 of 64 tasks. Open: release tag (8.6), earlier joint-pub editions (1.7), standing tasks C.1–C.4 | [aoc-dfo](https://github.com/semanticarchitectures/aoc-dfo) |
+| ENSIM | The simulated enterprise; ENCAP's evaluation range | Missions 1–3 modeled; Mission 1 runs end to end over the HLA federation. Org-doctrine IRIs published under `w3id.org/ensim/` (2026-12-06, ADR 0016). Mission 1 realism audit not started | [ENSIM](https://github.com/semanticarchitectures/ENSIM) |
+| Aircrew-LangChain | LangGraph agents; first decision-trace host | **Phase 2 (authorization) done** 2026-12-11, incl. decision traces on authorization nodes (`decision-traces` tasks 1–3; 4–5 partly done). Phase 3 (procedures, cards, attention/wake) in progress: PR 1 merged 2026-12-12, PR 2 (procedure cards) on a branch | [Aircrew-LangChain](https://github.com/semanticarchitectures/Aircrew-LangChain) |
+| Turnpoint | Mission planning tool agents call over MCP; unmanned planning next | Phases 1–3 done; decision 0018 (unmanned aircraft, AOC interface) accepted 2026-11-11. No build work since | [turnpoint](https://github.com/semanticarchitectures/turnpoint) |
+| GMNS | Network transport and C2 messaging testbed (UCI, planned C2SIM) | MATLAB authoritative; UCI/C2SIM built natively (ADR 0011); Python port deferred. Security-labeled-traffic enforcement (ADR 0013) and the simulation-interface federate shim not started | [GlobalMobileNetworkSim](https://github.com/semanticarchitectures/GlobalMobileNetworkSim) |
 
 Dependency rules: [.kiro/steering/portfolio.md](.kiro/steering/portfolio.md).
 
 ## Milestones
 
 Six demonstration milestones in the goal's order: simulation first, then AI used in the enterprise.
-Each is gated by component milestones. Dates are proposed. Full plan,
+Each is gated by component milestones. Baseline dates are fixed; forecasts move. Full plan,
 timeline and dependencies: [docs/integrated-plan.md](docs/integrated-plan.md).
 
-| ID | Milestone | Layer | Proposed |
-| --- | --- | --- | --- |
-| D0 | Foundations aligned | | Nov 2026 |
-| D1 | The AI-built enterprise, running | 1: AI architects and simulates | Mar 2027 |
-| D2 | At scale, over a realistic network | 1: AI architects and simulates | Aug 2027 |
-| D3 | AI in the enterprise: grounded and on the record | 2: AI used in the enterprise | Dec 2027 |
-| D4 | AI in operations: plan to AOC over a degraded network | 2: AI used in the enterprise | May 2028 |
-| D5 | Closed loop | Both | Oct 2028 |
+| ID | Milestone | Layer | Baseline | Forecast | Status |
+| --- | --- | --- | --- | --- | --- |
+| D0 | Foundations aligned | | Nov 2026 | Nov 2026 | Done (ADRs 0001–0013, 0015, 0016 Accepted) |
+| D1 | The AI-built enterprise, running | 1: AI architects and simulates | Mar 2027 | Apr 2027 | At risk |
+| D2 | At scale, over a realistic network | 1: AI architects and simulates | Aug 2027 | Dec 2027 | At risk |
+| D3 | AI in the enterprise: grounded and on the record | 2: AI used in the enterprise | Dec 2027 | Mar 2028 | At risk |
+| D4 | AI in operations: plan to AOC over a degraded network | 2: AI used in the enterprise | May 2028 | Aug 2028 | At risk |
+| D5 | Closed loop | Both | Oct 2028 | Jan 2029 | At risk |
+
+Forecasts are from the last progress update (2026-12-10). Since then Aircrew-LangChain Phase 2 has
+closed, which removes one D1 input; D1 now waits mainly on the ENSIM Mission 1 realism audit and the
+ENCAP Phase 2 gate, neither started.
+
+## Current focus
+
+- **Aircrew-LangChain Phase 3** (procedures, cards, attention/wake): in progress.
+- **AOC-DFO 0.1.0**: tag the GitHub release to close task 8.6.
+- **Next D1 inputs to start:** ENSIM Mission 1 realism audit; ENCAP Phase 2 gate.
+- **D2 build-out:** simulation-interface adapters (ENSIM sim-services, GMNS federate shim, Python
+  adapters) and GMNS security-labeled-traffic enforcement; the R6.1 producer-side task gap is open.
+- **Open decision:** [ADR 0014](docs/adr/0014-palantir-foundry-integration.md) (Palantir Foundry),
+  Proposed, D2/D3 backlog.
 
 ## How this repo works
 
@@ -77,11 +94,7 @@ Start with [docs/specs-index.md](docs/specs-index.md).
 3. [Reference architecture](docs/architecture/reference-architecture.md)
 4. [KB prototype architecture](docs/architecture/kb-prototype-architecture.md)
 5. [Spec: knowledge-base-prototype](.kiro/specs/knowledge-base-prototype/requirements.md)
-6. Open decisions (needed for D0): [ADR 0002](docs/adr/0002-rdf-graph-store-oxigraph.md),
-   [0003](docs/adr/0003-authority-split-okf-and-graph.md),
-   [0004](docs/adr/0004-where-the-kb-mcp-server-runs.md),
-   [0009](docs/adr/0009-encap-owns-index-and-access-model.md),
-   [0008](docs/adr/0008-separate-repos-and-shared-packages.md)
+6. [Specs and decisions index](docs/specs-index.md)
 
 ## Boundary
 

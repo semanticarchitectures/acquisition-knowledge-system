@@ -3,7 +3,7 @@
 - Baseline: [integrated plan](integrated-plan.md), commit `38ff131` (tag `plan-baseline-2026-10-26` to be added from your machine)
 - Capacity: Kevin at half time, directing AI coding agents. Working rule (2026-11-08): at most about
   three unmerged results waiting for review, and a standing weekly review session
-- Updated: 2026-12-10
+- Updated: 2026-12-12
 
 The baseline dates never change. **Forecast** is the current best estimate; **status** is one of
 On track, At risk, Late, Done. Each weekly update adds a log entry and revises the tables.
@@ -13,7 +13,7 @@ On track, At risk, Late, Done. Each weekly update adds a log entry and revises t
 | ID | Milestone | Baseline | Forecast | Status | Note |
 | --- | --- | --- | --- | --- | --- |
 | D0 | Foundations aligned | 2026-11-30 | 2026-11-30 | Done | Architecture settled: ADRs 0001–0013 Accepted; spec/ADR conventions unified (PR #3); simulation-interface and security-labeled-traffic specs written. Foundry (ADR 0014, Proposed) moved out of D0 to the D2/D3 backlog (2026-11-24); AOC-DFO restart is a D1 item |
-| D1 | The AI-built enterprise, running | 2027-03-31 | 2027-04-30 | At risk | AOC-DFO surged (54 of 64 tasks, Phases 1–9 merged through 2026-12-06) — no longer the risk. Risk now the unstarted D1 inputs: **Aircrew-LangChain Phase 2 not started** (main still at Phase 1), ENSIM Mission 1 realism audit and ENCAP Phase 2 gate not begun |
+| D1 | The AI-built enterprise, running | 2027-03-31 | 2027-04-30 | At risk | Aircrew-LangChain Phase 2 **done** (2026-12-11) and AOC-DFO at 0.1.0 (58 of 64 tasks). Remaining D1 risk: ENSIM Mission 1 realism audit and ENCAP Phase 2 gate, neither started. Forecast held pending the weekly review |
 | D2 | At scale, over a realistic network | 2027-08-31 | 2027-12-15 | At risk | Simulation interface **decided (ADR 0012) and specced** — HLA transport + C2SIM-shaped JSON envelope; `simulation-interface` spec Draft. Python port **deferred** (GMNS A3 / ADR 0011): MATLAB authoritative; risk shifts to native MATLAB UCI/C2SIM and the component adapters |
 | D3 | AI in the enterprise | 2027-12-15 | 2028-03-31 | At risk | Follows D2 |
 | D4 | Plan to AOC over a degraded network | 2028-05-31 | 2028-08-31 | At risk | Follows D3 |
@@ -48,11 +48,10 @@ Forecasts past D1 reflect the three-stream rule at half time, which the baseline
 
 | Stream | Component | Baseline window | State |
 | --- | --- | --- | --- |
-| AOC-DFO Phases 1–9 | AOC-DFO | 2026-10-26 to 2026-12-31 | **Surged: 54 of 64 tasks, Phases 1–9 merged (through 2026-12-06)**, incl. the mission-thread layer (Phase 9). ~10 tasks left; was the near-term risk, now largely burned down |
-| Aircrew-LangChain Phase 2 | Aircrew-LangChain | 2026-11-01 to 2026-12-31 | **Not started** — main still at Phase 1 (2026-11-11); no Phase 2 branch. Now the near-term D1 risk. Decision-trace tasks 1–5 land here |
+| AOC-DFO Phases 1–9 | AOC-DFO | 2026-10-26 to 2026-12-31 | **58 of 64 tasks; 0.1.0 changelog written (2026-12-10, A015)** — review outcomes and four joint force nodes merged (#23). Open: tag the 0.1.0 GitHub release (8.6), earlier joint-pub editions (1.7), standing tasks C.1–C.4 |
+| Aircrew-LangChain Phases 2–3 | Aircrew-LangChain | 2026-11-01 to 2026-12-31 | **Phase 2 done** 2026-12-11 (PRs #3–#7; gate passed; 137 tests), incl. `decision-traces` tasks 1–3 and most of 4–5 (#6). **Phase 3 in progress**: PR 1 attention step merged 2026-12-12 (#8); PR 2 procedure cards on branch `phase-3/procedure-cards` |
 | Simulation-interface build-out | Umbrella + ENSIM/GMNS/Turnpoint/Aircrew | from 2026-11-18 | Spec Draft; component adapters (ENSIM sim-services, GMNS federate shim, Python adapters) next. ENSIM active (w3id IRIs published 2026-12-06) |
-| Security-labeled-traffic build-out | GMNS + umbrella/AOC-DFO/ENCAP | from 2026-11-24 | Tasks approved; GMNS ICAM enforcement + label schema not started; R6.1 producer-side task gap open |
-| Security-labeled-traffic build-out | GMNS + umbrella/AOC-DFO/ENCAP | from 2026-11-22 | Tasks merged 2026-11-24 (PR #10); GMNS ICAM enforcement + label schema next |
+| Security-labeled-traffic build-out | GMNS + umbrella/AOC-DFO/ENCAP | from 2026-11-24 | Tasks merged 2026-11-24 (PR #10); GMNS ICAM enforcement + label schema not started; R6.1 producer-side task gap open |
 
 ## Log
 
@@ -223,3 +222,25 @@ Refreshed against each component repo's current `main` (the page had lagged at 2
 - **Housekeeping:** `docs/specs-index.md` updated in step (AOC-DFO to 54/64 Phases 1–9;
   security-labeled-traffic to tasks-approved; ADR 0016 row added). This update supersedes the open
   progress-refresh PR #14, which had AOC-DFO at 36/64 — close it in favor of this.
+
+### Update 2026-12-12 — Aircrew-LangChain Phase 2 closed; Phase 3 started
+
+Refreshed against each component repo's current `main`.
+
+- **Aircrew-LangChain Phase 2 (authorization) done** 2026-12-11, two days after it was flagged as the
+  D1 risk: grant model (#3), reassignment and two-agent control (#4), loadmaster-incapacitation fault
+  (#5), decision traces on the authorization nodes (#6), and a consolidated gate test (#7). Full suite
+  137 passed; scripted scorecards unchanged. #6 implements **`decision-traces` tasks 1–3**: traces to
+  `traces_<run>.jsonl` against the schema pinned at umbrella `5511980`, record-then-commit at four
+  decision nodes. Tasks 4–5 are partly done and stay open: `runRef.langsmith` is never filled, and a
+  failed write raises out of the action rather than being reported in the run's events. Small
+  follow-ups for Aircrew-LangChain.
+- **Aircrew-LangChain Phase 3** (procedures, cards, attention/wake) started: PR 1, the attention step,
+  merged 2026-12-12 (#8); PR 2, procedure cards, is on a branch.
+- **AOC-DFO 0.1.0:** review outcomes, four joint force nodes and the changelog merged 2026-12-10
+  (#23, Amendment A015); 58 of 64 tasks. The release is not yet tagged (task 8.6).
+- **D1:** the remaining unstarted inputs are the ENSIM Mission 1 realism audit and the ENCAP Phase 2
+  gate. Forecast unchanged at 2027-04-30.
+- No change: ENSIM (last 2026-12-06), ENCAP (last build 2026-09-20), Turnpoint and GMNS (mid-November).
+- **Housekeeping:** removed a duplicate security-labeled-traffic row in the streams table and a
+  duplicate ADR 0016 row in `specs-index.md`; README status refreshed in the same PR.
