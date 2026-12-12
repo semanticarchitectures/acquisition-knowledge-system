@@ -49,7 +49,7 @@ Forecasts past D1 reflect the three-stream rule at half time, which the baseline
 | Stream | Component | Baseline window | State |
 | --- | --- | --- | --- |
 | AOC-DFO Phases 1–9 | AOC-DFO | 2026-10-26 to 2026-12-31 | **58 of 64 tasks; 0.1.0 changelog written (2026-12-10, A015)** — review outcomes and four joint force nodes merged (#23). Open: tag the 0.1.0 GitHub release (8.6), earlier joint-pub editions (1.7), standing tasks C.1–C.4 |
-| Aircrew-LangChain Phases 2–3 | Aircrew-LangChain | 2026-11-01 to 2026-12-31 | **Phase 2 done** 2026-12-11 (PRs #3–#7; gate passed; 137 tests), incl. `decision-traces` tasks 1–5 (#6). **Phase 3 in progress**: PR 1 attention step merged 2026-12-12 (#8); PR 2 procedure cards on branch `phase-3/procedure-cards` |
+| Aircrew-LangChain Phases 2–3 | Aircrew-LangChain | 2026-11-01 to 2026-12-31 | **Phase 2 done** 2026-12-11 (PRs #3–#7; gate passed; 137 tests), incl. `decision-traces` tasks 1–3 and most of 4–5 (#6). **Phase 3 in progress**: PR 1 attention step merged 2026-12-12 (#8); PR 2 procedure cards on branch `phase-3/procedure-cards` |
 | Simulation-interface build-out | Umbrella + ENSIM/GMNS/Turnpoint/Aircrew | from 2026-11-18 | Spec Draft; component adapters (ENSIM sim-services, GMNS federate shim, Python adapters) next. ENSIM active (w3id IRIs published 2026-12-06) |
 | Security-labeled-traffic build-out | GMNS + umbrella/AOC-DFO/ENCAP | from 2026-11-24 | Tasks merged 2026-11-24 (PR #10); GMNS ICAM enforcement + label schema not started; R6.1 producer-side task gap open |
 
@@ -230,9 +230,11 @@ Refreshed against each component repo's current `main`.
 - **Aircrew-LangChain Phase 2 (authorization) done** 2026-12-11, two days after it was flagged as the
   D1 risk: grant model (#3), reassignment and two-agent control (#4), loadmaster-incapacitation fault
   (#5), decision traces on the authorization nodes (#6), and a consolidated gate test (#7). Full suite
-  137 passed; scripted scorecards unchanged. #6 implements **`decision-traces` tasks 1–5**: traces to
+  137 passed; scripted scorecards unchanged. #6 implements **`decision-traces` tasks 1–3**: traces to
   `traces_<run>.jsonl` against the schema pinned at umbrella `5511980`, record-then-commit at four
-  decision nodes. The tasks file's checkboxes are not yet ticked.
+  decision nodes. Tasks 4–5 are partly done and stay open: `runRef.langsmith` is never filled, and a
+  failed write raises out of the action rather than being reported in the run's events. Small
+  follow-ups for Aircrew-LangChain.
 - **Aircrew-LangChain Phase 3** (procedures, cards, attention/wake) started: PR 1, the attention step,
   merged 2026-12-12 (#8); PR 2, procedure cards, is on a branch.
 - **AOC-DFO 0.1.0:** review outcomes, four joint force nodes and the changelog merged 2026-12-10
