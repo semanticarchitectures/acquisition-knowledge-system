@@ -24,17 +24,18 @@ Each task names the repo it lands in. Dates are the milestone a task serves, not
       only after the record succeeds — Aircrew-LangChain repo
   - _Requirements: R1.3, R3.1, R3.3, R3.6_
   - Done 2026-12-11 in [Aircrew-LangChain #6](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/6): four decision nodes (go/no-go, door, airdrop, reassignment).
-- [ ] 4. Fill `runRef` with the run and checkpoint IDs, and the LangSmith run ID when tracing is on —
+- [x] 4. Fill `runRef` with the run and checkpoint IDs, and the LangSmith run ID when tracing is on —
       Aircrew-LangChain repo
   - _Requirements: R3.2_
-  - Partly done in [Aircrew-LangChain #6](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/6): run and checkpoint IDs filled; the `langsmith` field exists but is always
-    null — nothing passes the LangSmith run ID when tracing is on.
-- [ ] 5. Tests: a scripted mission writes one schema-valid trace per decision node, each ID present in
+  - Done 2026-12-12: run and checkpoint IDs in [Aircrew-LangChain #6](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/6); LangSmith run ID in [Aircrew-LangChain #10](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/10) — each
+    turn runs under a chosen run ID, carried in `runRef.langsmith`; null when tracing is off.
+- [x] 5. Tests: a scripted mission writes one schema-valid trace per decision node, each ID present in
       the final state and linked to its run and checkpoint; a failed write commits nothing and is
       reported in the run's events — Aircrew-LangChain repo
   - _Requirements: R3.1–R3.4, R3.6_
-  - Partly done in [Aircrew-LangChain #6](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/6): schema-valid trace per node and failed-write-commits-nothing are tested;
-    a failed write raises out of the action instead of being reported in the run's events.
+  - Done 2026-12-12: per-node traces in [Aircrew-LangChain #6](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/6); failure reporting in [Aircrew-LangChain #10](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/10) — a failed write raises
+    `TraceRecordingError`, the turn commits nothing, and the run ends with status
+    `trace_recording_failed` and a `trace_record_failed` event.
 
 ## D3: the KB trace store and import
 
