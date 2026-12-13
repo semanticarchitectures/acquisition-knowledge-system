@@ -3,7 +3,7 @@
 - Baseline: [integrated plan](integrated-plan.md), commit `38ff131` (tag `plan-baseline-2026-10-26` to be added from your machine)
 - Capacity: Kevin at half time, directing AI coding agents. Working rule (2026-11-08): at most about
   three unmerged results waiting for review, and a standing weekly review session
-- Updated: 2026-12-12
+- Updated: 2026-12-13
 
 The baseline dates never change. **Forecast** is the current best estimate; **status** is one of
 On track, At risk, Late, Done. Each weekly update adds a log entry and revises the tables.
@@ -52,6 +52,7 @@ Forecasts past D1 reflect the three-stream rule at half time, which the baseline
 | Aircrew-LangChain Phases 2–3 | Aircrew-LangChain | 2026-11-01 to 2026-12-31 | **Phase 2 done** 2026-12-11 (PRs #3–#7; gate passed; 137 tests), incl. `decision-traces` tasks 1–5 (#6; 4–5 finished in #10, 2026-12-12). **Phase 3 in progress**: PR 1 attention step (#8) and PR 2 procedure cards (#9) merged 2026-12-12; 173 tests. Next: PR 3 wake rules and comms-check card, PR 4 Phase 3 gate |
 | Simulation-interface build-out | Umbrella + ENSIM/GMNS/Turnpoint/Aircrew | from 2026-11-18 | Spec Draft; component adapters (ENSIM sim-services, GMNS federate shim, Python adapters) next. ENSIM active (w3id IRIs published 2026-12-06) |
 | Security-labeled-traffic build-out | GMNS + umbrella/AOC-DFO/ENCAP | from 2026-11-24 | Tasks merged 2026-11-24 (PR #10); GMNS ICAM enforcement + label schema not started; R6.1 producer-side task gap open |
+| Turnpoint Phases 5–6 (accelerated) | Turnpoint | 2027-09-01 to 2028-03-15 | **Forecast 2026-12-14 to 2027-05-28** (Turnpoint decision 0019, proposed 2026-12-13). Holds one review slot, after D1 work. Phase 5 starts with the plan-model v2 spec. Phase 7 stays on baseline (gated on GMNS M2, `sa-codecs`) |
 
 ## Log
 
@@ -248,3 +249,28 @@ Refreshed against each component repo's current `main`.
 - No change: ENSIM (last 2026-12-06), ENCAP (last build 2026-09-20), Turnpoint and GMNS (mid-November).
 - **Housekeeping:** removed a duplicate security-labeled-traffic row in the streams table and a
   duplicate ADR 0016 row in `specs-index.md`; README status refreshed in the same PR.
+
+### Update 2026-12-13 — Turnpoint Phases 5–6 accelerated
+
+Kevin's decisions, recorded in Turnpoint decision 0019 (proposed, in the Turnpoint PR of the same
+date):
+
+- **Phases 5–6 start now.** Forecast: Phase 5 (unmanned plan model) 2026-12-14 to 2027-02-26, and
+  Phase 6 (batch planning and deconfliction) 2027-03-01 to 2027-05-28. Baseline was Sep 2027 to
+  Mar 2028; **baseline dates unchanged**. Phase 7 (AOC handoff over UCI) stays on its baseline slot,
+  gated on the GMNS MATLAB UCI profile (ADR 0011, M2) and `sa-codecs` (ADR 0008).
+- **Priority: one review slot, after D1.** Turnpoint uses one of the roughly three review slots only
+  when the ENSIM Mission 1 realism audit and the ENCAP Phase 2 gate are not using it. D1 takes
+  precedence, so Turnpoint's forecast slips, not D1's. This adds a step to the agent priority order
+  in the integrated plan (Capacity and priority) between steps 1 and 2. The baseline text is not
+  edited.
+- **First vehicle class: notional cargo UAS** for resupply (CONOPS in
+  [program/program-definition.md](program/program-definition.md)). **Phase 6 scale target: about
+  100 concurrent plans.** This answers the scale question for Turnpoint Phase 6 only. The
+  far-horizon scale in [vision](vision.md) stays open.
+- **Ordering change:** the realizable program documentation set was meant to come before Phase 5.
+  Phase 5 now comes first, from the CONOPS inputs already recorded. When the program requirements
+  are written, they trace to the Phase 5 model, and mismatches are raised as gaps.
+- **Effect on D4:** none on the forecast yet (2028-08-31). D4 still follows D3 (KB, ENCAP console).
+  The change removes Turnpoint's own phases from the D4 critical path.
+
