@@ -49,7 +49,7 @@ Forecasts past D1 reflect the three-stream rule at half time, which the baseline
 | Stream | Component | Baseline window | State |
 | --- | --- | --- | --- |
 | AOC-DFO Phases 1–9 | AOC-DFO | 2026-10-26 to 2026-12-31 | **58 of 64 tasks; 0.1.0 changelog written (2026-12-10, A015)** — review outcomes and four joint force nodes merged (#23). Open: tag the 0.1.0 GitHub release (8.6), earlier joint-pub editions (1.7), standing tasks C.1–C.4 |
-| Aircrew-LangChain Phases 2–3 | Aircrew-LangChain | 2026-11-01 to 2026-12-31 | **Phase 2 done** 2026-12-11 (PRs #3–#7; gate passed; 137 tests), incl. `decision-traces` tasks 1–5 (#6; 4–5 finished in #10, 2026-12-12). **Phase 3 in progress**: PR 1 attention step merged 2026-12-12 (#8); PR 2 procedure cards on branch `phase-3/procedure-cards` |
+| Aircrew-LangChain Phases 2–3 | Aircrew-LangChain | 2026-11-01 to 2026-12-31 | **Phase 2 done** 2026-12-11 (PRs #3–#7; gate passed; 137 tests), incl. `decision-traces` tasks 1–5 (#6; 4–5 finished in #10, 2026-12-12). **Phase 3 in progress**: PR 1 attention step (#8) and PR 2 procedure cards (#9) merged 2026-12-12; 173 tests. Next: PR 3 wake rules and comms-check card, PR 4 Phase 3 gate |
 | Simulation-interface build-out | Umbrella + ENSIM/GMNS/Turnpoint/Aircrew | from 2026-11-18 | Spec Draft; component adapters (ENSIM sim-services, GMNS federate shim, Python adapters) next. ENSIM active (w3id IRIs published 2026-12-06) |
 | Security-labeled-traffic build-out | GMNS + umbrella/AOC-DFO/ENCAP | from 2026-11-24 | Tasks merged 2026-11-24 (PR #10); GMNS ICAM enforcement + label schema not started; R6.1 producer-side task gap open |
 
@@ -237,7 +237,10 @@ Refreshed against each component repo's current `main`.
   `trace_recording_failed` and a `trace_record_failed` event instead of crashing it. `decision-traces`
   tasks 1–5 are done; 6–12 wait for the KB repo.
 - **Aircrew-LangChain Phase 3** (procedures, cards, attention/wake) started: PR 1, the attention step,
-  merged 2026-12-12 (#8); PR 2, procedure cards, is on a branch.
+  merged 2026-12-12 (#8); PR 2, procedure cards and card-scoped context, merged the same evening
+  (#9): 12 cards; the scripted crew flies the mission on cards with identical transmissions and
+  scorecard and 42% fewer turn-prompt characters. Card context is a new agent version,
+  `GeneralistV2`. Next: PR 3 (wake rules, comms-check card) and PR 4 (Phase 3 gate).
 - **AOC-DFO 0.1.0:** review outcomes, four joint force nodes and the changelog merged 2026-12-10
   (#23, Amendment A015); 58 of 64 tasks. The release is not yet tagged (task 8.6).
 - **D1:** the remaining unstarted inputs are the ENSIM Mission 1 realism audit and the ENCAP Phase 2
