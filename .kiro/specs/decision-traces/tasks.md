@@ -9,25 +9,33 @@ Each task names the repo it lands in. Dates are the milestone a task serves, not
 
 ## Before D1: agent traces to files (Aircrew-LangChain Phase 2)
 
-- [ ] 1. Pin the trace JSON Schema from `design.md` by umbrella commit and validate every trace
+- [x] 1. Pin the trace JSON Schema from `design.md` by umbrella commit and validate every trace
       against it where it is written — Aircrew-LangChain repo
   - _Requirements: R1.4_
-- [ ] 2. Implement the trace-recording interface with the file backend: one `traces_<run>.jsonl` per
+  - Done 2026-12-11 in [Aircrew-LangChain #6](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/6): schema pinned at umbrella `5511980`, validated on write.
+- [x] 2. Implement the trace-recording interface with the file backend: one `traces_<run>.jsonl` per
       run with the run records, a durable write before the ID is returned, IDs
       `trace:aircrew-langchain/<run>/<n>` — Aircrew-LangChain repo
   - _Requirements: R3.1, R3.3, R3.4_
-- [ ] 3. Identify the decision nodes in the governed envelope and add record-then-commit: assemble the
+  - Done 2026-12-11 in [Aircrew-LangChain #6](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/6).
+- [x] 3. Identify the decision nodes in the governed envelope and add record-then-commit: assemble the
       trace from the envelope and the mission order (`decidedBy`, `inRole`, `underAuthority`, `used`
       as state paths), list local identifiers in `pending`, store the trace ID in state, and commit
       only after the record succeeds — Aircrew-LangChain repo
   - _Requirements: R1.3, R3.1, R3.3, R3.6_
-- [ ] 4. Fill `runRef` with the run and checkpoint IDs, and the LangSmith run ID when tracing is on —
+  - Done 2026-12-11 in [Aircrew-LangChain #6](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/6): four decision nodes (go/no-go, door, airdrop, reassignment).
+- [x] 4. Fill `runRef` with the run and checkpoint IDs, and the LangSmith run ID when tracing is on —
       Aircrew-LangChain repo
   - _Requirements: R3.2_
-- [ ] 5. Tests: a scripted mission writes one schema-valid trace per decision node, each ID present in
+  - Done 2026-12-12: run and checkpoint IDs in [Aircrew-LangChain #6](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/6); LangSmith run ID in [Aircrew-LangChain #10](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/10) — each
+    turn runs under a chosen run ID, carried in `runRef.langsmith`; null when tracing is off.
+- [x] 5. Tests: a scripted mission writes one schema-valid trace per decision node, each ID present in
       the final state and linked to its run and checkpoint; a failed write commits nothing and is
       reported in the run's events — Aircrew-LangChain repo
   - _Requirements: R3.1–R3.4, R3.6_
+  - Done 2026-12-12: per-node traces in [Aircrew-LangChain #6](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/6); failure reporting in [Aircrew-LangChain #10](https://github.com/semanticarchitectures/Aircrew-LangChain/pull/10) — a failed write raises
+    `TraceRecordingError`, the turn commits nothing, and the run ends with status
+    `trace_recording_failed` and a `trace_record_failed` event.
 
 ## D3: the KB trace store and import
 
