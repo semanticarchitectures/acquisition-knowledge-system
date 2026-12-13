@@ -52,7 +52,7 @@ Forecasts past D1 reflect the three-stream rule at half time, which the baseline
 | Aircrew-LangChain Phases 2–3 | Aircrew-LangChain | 2026-11-01 to 2026-12-31 | **Phase 2 done** 2026-12-11 (PRs #3–#7; gate passed; 137 tests), incl. `decision-traces` tasks 1–5 (#6; 4–5 finished in #10, 2026-12-12). **Phase 3 in progress**: PR 1 attention step (#8) and PR 2 procedure cards (#9) merged 2026-12-12; 173 tests. Next: PR 3 wake rules and comms-check card, PR 4 Phase 3 gate |
 | Simulation-interface build-out | Umbrella + ENSIM/GMNS/Turnpoint/Aircrew | from 2026-11-18 | Spec Draft; component adapters (ENSIM sim-services, GMNS federate shim, Python adapters) next. ENSIM active (w3id IRIs published 2026-12-06) |
 | Security-labeled-traffic build-out | GMNS + umbrella/AOC-DFO/ENCAP | from 2026-11-24 | Tasks merged 2026-11-24 (PR #10); GMNS ICAM enforcement + label schema not started; R6.1 producer-side task gap open |
-| Turnpoint Phases 5–6 (accelerated) | Turnpoint | 2027-09-01 to 2028-03-15 | **Forecast 2026-12-14 to 2027-05-28** (Turnpoint decision 0019, proposed 2026-12-13). Holds one review slot, after D1 work. Phase 5 starts with the plan-model v2 spec. Phase 7 stays on baseline (gated on GMNS M2, `sa-codecs`) |
+| Turnpoint Phases 5–6 (accelerated) | Turnpoint | 2027-09-01 to 2028-03-15 | **Forecast 2026-12-14 to 2027-05-28** (Turnpoint decision 0019, accepted 2026-12-13). Holds one review slot, after D1 work. Phase 5 starts with the plan-model v2 spec. Phase 7 stays on baseline (gated on GMNS M2, `sa-codecs`) |
 
 ## Log
 
@@ -252,8 +252,7 @@ Refreshed against each component repo's current `main`.
 
 ### Update 2026-12-13 — Turnpoint Phases 5–6 accelerated
 
-Kevin's decisions, recorded in Turnpoint decision 0019 (proposed, in the Turnpoint PR of the same
-date):
+Kevin's decisions, recorded in Turnpoint decision 0019 (accepted 2026-12-13, Turnpoint #2):
 
 - **Phases 5–6 start now.** Forecast: Phase 5 (unmanned plan model) 2026-12-14 to 2027-02-26, and
   Phase 6 (batch planning and deconfliction) 2027-03-01 to 2027-05-28. Baseline was Sep 2027 to
