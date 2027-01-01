@@ -18,6 +18,7 @@ decisions that span them.
 | **Aircrew-LangChain** (Airdrop Alpha, LangGraph) | [semanticarchitectures/Aircrew-LangChain](https://github.com/semanticarchitectures/Aircrew-LangChain) | LangGraph agents operating in the simulated enterprise under role-based authority (D1–D2); first decision-trace host | Python, LangGraph | Joins the simulation; consumer of KB tools from D3 |
 | **GMNS** (GlobalMobileNetworkSim) | [semanticarchitectures/GlobalMobileNetworkSim](https://github.com/semanticarchitectures/GlobalMobileNetworkSim) | Network transport and standards-conformant C2 messaging testbed (ADR 0007): simulated fiber, GEO, LEO and line-of-sight links with outages; emulated mission systems exchanging real UCI messages; planned SISO C2SIM gateway. Far horizon: carries unmanned-to-AOC traffic under degraded comms | MATLAB; UCI and C2SIM built natively (ADR 0011); Python port deferred | Runs as its own simulation; reached over the simulation interface or C2SIM, never embedded |
 | **AOC-DFO** | [semanticarchitectures/aoc-dfo](https://github.com/semanticarchitectures/aoc-dfo) (standalone, ADR 0006) | BFO/CCO ontology of AOC data flows; the alignment target for the KB ontology. Far horizon: models the AOC side of the unmanned-to-AOC interface | OWL | Reference ontology; imported, not modified |
+| **Contested-Logistics-C2** | [semanticarchitectures/contested-logistics-c2](https://github.com/semanticarchitectures/contested-logistics-c2) | Logistics operator view: a person monitors a simulated cargo UAS fleet and approves, reroutes or diverts missions (ADR 0017, Proposed). Not a planner or an enterprise simulation | TypeScript, React, Express; local Foundry emulator | Consumer only; nothing depends on it. Live Foundry gated on ADR 0014 |
 
 Repos marked TBD: add the URL here when it exists. Do not guess.
 
@@ -32,6 +33,9 @@ flowchart LR
   KB -.->|aligns to| AOC[AOC-DFO ontology]
   TP -.->|planned: UCI traffic over| GMNS[GMNS<br/>network + C2 messaging]
   GMNS -.->|UCI mapping aligns to| AOC
+  CL[Contested-Logistics-C2] -.->|planned: plans over MCP| TP
+  CL -.->|planned: simulation output| ENSIM
+  CL -.->|planned: network state| GMNS
 ```
 
 Solid arrows point from consumer to dependency. Dashed arrows are alignment or planned links.

@@ -32,3 +32,4 @@ Statuses: Draft, Requirements approved, Design approved, In progress, Done, Move
 | [0014](adr/0014-palantir-foundry-integration.md) | Palantir Foundry as an operator-facing consumer of simulation data | Proposed |
 | [0015](adr/0015-shared-citation-form.md) | One citation form across the shared model | Accepted |
 | [0016](adr/0016-component-owned-iris.md) | Each component mints IRIs only for its own names | Accepted |
+| [0017](adr/0017-contested-logistics-c2-joins-aks.md) | Contested-Logistics-C2 joins AKS as the logistics operator view | Proposed |
