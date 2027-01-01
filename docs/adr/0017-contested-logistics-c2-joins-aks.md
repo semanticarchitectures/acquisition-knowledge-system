@@ -1,7 +1,6 @@
 # 0017. Contested-Logistics-C2 joins AKS as the logistics operator view
 
-- Status: **Proposed** (2027-01-01). Joining AKS is decided (Kevin, 2027-01-01); the role and limits
-  below are recommendations awaiting his approval
+- Status: Accepted (Kevin, 2027-01-01)
 - Related: [ADR 0005](0005-one-model-many-apps.md), [ADR 0008](0008-separate-repos-and-shared-packages.md),
   [ADR 0009](0009-encap-owns-index-and-access-model.md), [ADR 0012](0012-aks-simulation-interface.md),
   [ADR 0014](0014-palantir-foundry-integration.md) (Proposed),
@@ -49,7 +48,7 @@ person monitors a simulated cargo fleet and approves, reroutes or diverts missio
 1. **Standalone demo outside AKS.** Rejected (Kevin, 2027-01-01).
 2. **Component with its current full scope.** Not recommended: it duplicates Turnpoint and ENSIM and
    adds an unreconciled model.
-3. **Component limited to the operator view** (proposed).
+3. **Component limited to the operator view** (chosen).
 4. **Merge it into ENCAP's console.** Not recommended: ENCAP's console serves governance and
    personnel; this one serves fleet operations, and ADR 0008 keeps repos separate.
 
@@ -67,7 +66,8 @@ person monitors a simulated cargo fleet and approves, reroutes or diverts missio
 
 ## Open questions
 
-- [x] Does a Foundry enrollment exist? Yes (Kevin, 2027-01-01).
+- [x] Does a Foundry enrollment exist? Yes (Kevin, 2027-01-01). The component's old aircraft object type
+      was never created in it, so the fleet rename needs no migration.
 - [ ] Which tier is the enrollment, and what are its limits and terms (ADR 0014 question 1)?
 - [x] Named commercial aircraft or notional? Notional: NCU-S, NCU-M, NCU-L (Kevin, 2027-01-01).
 - [ ] Should Turnpoint's notional cargo UAS (its decision 0019) use the same classes, so that one

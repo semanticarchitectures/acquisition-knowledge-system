@@ -9,7 +9,7 @@
 | [aoc-dfo](https://github.com/semanticarchitectures/aoc-dfo/tree/main/.kiro/specs/aoc-dfo) (in component repo) | AOC data flow ontology, mission-thread layer, KB alignment target | AOC-DFO | In progress: 58 of 64 tasks, Phases 1–9 merged; 0.1.0 changelog 2026-12-10 (A015), release tag pending (task 8.6) |
 | [simulation-interface](../.kiro/specs/simulation-interface/requirements.md) | D2 simulation interface: HLA transport + C2SIM-shaped JSON envelope (ADR 0012) | ENSIM, GMNS, Turnpoint, Aircrew-LangChain | Draft |
 | [security-labeled-traffic](../.kiro/specs/security-labeled-traffic/requirements.md) | Label/policy/CDS engine + public US Govt configuration; lattice-then-ABAC, two-entity review (AKS ADR 0013) | GMNS, AOC-DFO, ENCAP | Tasks approved (PR #10 merged 2026-11-24); open gap: R6.1 producer side (join-label derived outputs) has no GMNS task yet |
-| [notional-cargo-fleet](https://github.com/semanticarchitectures/contested-logistics-c2/blob/claude/peaceful-mayer-yb43s1/.kiro/specs/notional-cargo-fleet/requirements.md) (in component repo) | NCU-S, NCU-M and NCU-L classes replace the MV250 | Contested-Logistics-C2 | Design approved 2027-01-01; tasks proposed |
+| [notional-cargo-fleet](https://github.com/semanticarchitectures/contested-logistics-c2/blob/claude/peaceful-mayer-yb43s1/.kiro/specs/notional-cargo-fleet/requirements.md) (in component repo) | NCU-S, NCU-M and NCU-L classes replace the MV250 | Contested-Logistics-C2 | In progress: tasks approved 2027-01-01 |
 
 Statuses: Draft, Requirements approved, Design approved, In progress, Done, Moved (with link).
 
@@ -33,4 +33,4 @@ Statuses: Draft, Requirements approved, Design approved, In progress, Done, Move
 | [0014](adr/0014-palantir-foundry-integration.md) | Palantir Foundry as an operator-facing consumer of simulation data | Proposed |
 | [0015](adr/0015-shared-citation-form.md) | One citation form across the shared model | Accepted |
 | [0016](adr/0016-component-owned-iris.md) | Each component mints IRIs only for its own names | Accepted |
-| [0017](adr/0017-contested-logistics-c2-joins-aks.md) | Contested-Logistics-C2 joins AKS as the logistics operator view | Proposed |
+| [0017](adr/0017-contested-logistics-c2-joins-aks.md) | Contested-Logistics-C2 joins AKS as the logistics operator view | Accepted |
