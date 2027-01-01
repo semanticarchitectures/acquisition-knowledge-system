@@ -34,9 +34,14 @@ person monitors a simulated cargo fleet and approves, reroutes or diverts missio
    needs a new ADR.
 4. **Its ontology is a projection** of the shared model, never a parallel one. This proposes an answer
    to ADR 0014 question 3 for this component only.
-5. **Foundry stays gated.** Live Foundry work waits until ADR 0014 is accepted. The local emulator may
-   be maintained meanwhile.
-6. **Humans decide.** Automated dispatch proposes; a person approves. Today `autoDispatchFleet`
+5. **Foundry work may continue; AKS reliance on it is gated.** A Foundry enrollment exists (Kevin,
+   2027-01-01) and the component already has live sign-in (commit `ab6f037`, 2026-12-30). Development
+   against it may proceed with public or notional data only. AKS does not cite it as evidence or fix
+   its ontology mapping until ADR 0014 is accepted.
+6. **The fleet is notional** (Kevin, 2027-01-01): NCU-S (small), NCU-M (medium, replacing the named
+   commercial MV250) and NCU-L (large, an unmanned C-130). Specified in the component's
+   `notional-cargo-fleet` spec.
+7. **Humans decide.** Automated dispatch proposes; a person approves. Today `autoDispatchFleet`
    assigns aircraft directly, so this is a change the component owes.
 
 ## Options considered
@@ -62,8 +67,10 @@ person monitors a simulated cargo fleet and approves, reroutes or diverts missio
 
 ## Open questions
 
-- [ ] Does a Foundry enrollment exist? ADR 0014 question 1 (Developer Edition limits) also applies.
-- [ ] Keep the named commercial aircraft (BETA MV250), or use the notional cargo UAS Turnpoint
-      decision 0019 chose? Recommended: notional.
+- [x] Does a Foundry enrollment exist? Yes (Kevin, 2027-01-01).
+- [ ] Which tier is the enrollment, and what are its limits and terms (ADR 0014 question 1)?
+- [x] Named commercial aircraft or notional? Notional: NCU-S, NCU-M, NCU-L (Kevin, 2027-01-01).
+- [ ] Should Turnpoint's notional cargo UAS (its decision 0019) use the same classes, so that one
+      vehicle is modeled one way?
 - [ ] Is the boundary with ENCAP's console in option 4 right (ADR 0014 question 4)?
 - [ ] Which milestone, if any, should show it? D4 is the natural candidate.

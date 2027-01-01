@@ -277,7 +277,9 @@ Kevin's decisions, recorded in Turnpoint decision 0019 (accepted 2026-12-13, Tur
 
 - **Decided (Kevin):** `contested-logistics-c2` becomes an AKS component.
   [ADR 0017](adr/0017-contested-logistics-c2-joins-aks.md) is **Proposed**: it limits the component to
-  the logistics operator view and keeps live Foundry work gated on ADR 0014.
+  the logistics operator view and gates AKS reliance on live Foundry on ADR 0014.
+- **Decided (Kevin):** the fleet is notional: NCU-S, NCU-M (replacing the MV250) and NCU-L (an unmanned
+  C-130). A Foundry enrollment exists; its tier and limits are still to be recorded.
 - **No change to baseline, forecasts or milestone gates.** Proposed priority: after the D1 inputs.
-- Next, once ADR 0017 is accepted: a requirements spec in the component repo for foundations (license,
-  CI, sourced figures) and simulation correctness.
+- `notional-cargo-fleet` requirements drafted in the component repo, including the fuel, range and
+  delivery-accounting corrections the new classes depend on. Foundations (license, CI) still need a spec.
