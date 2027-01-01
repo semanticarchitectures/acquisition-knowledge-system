@@ -59,8 +59,8 @@ person monitors a simulated cargo fleet and approves, reroutes or diverts missio
   inputs, and it is not added to the baseline or to any milestone gate.
 - The component owes, before AKS cites its results as evidence: a license (Apache 2.0) and CI;
   sources, or a "representative" label, for aircraft performance figures; and corrected simulation
-  accounting. Code review found that diverted cargo is credited as delivered and that fuel cannot run
-  out; neither has been reproduced by a test yet.
+  accounting. Tests in [contested-logistics-c2#1](https://github.com/semanticarchitectures/contested-logistics-c2/pull/1)
+  reproduce eight defects, including diverted cargo credited as delivered and fuel that cannot run out.
 - Until the ontology is mapped, its object types are outside the shared model. That is a known gap
   against ADR 0005.
 
