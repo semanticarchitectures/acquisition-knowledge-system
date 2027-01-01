@@ -3,7 +3,7 @@
 - Baseline: [integrated plan](integrated-plan.md), commit `38ff131` (tag `plan-baseline-2026-10-26` to be added from your machine)
 - Capacity: Kevin at half time, directing AI coding agents. Working rule (2026-11-08): at most about
   three unmerged results waiting for review, and a standing weekly review session
-- Updated: 2026-12-13
+- Updated: 2027-01-01 (component added; milestone status last reviewed 2026-12-13)
 
 The baseline dates never change. **Forecast** is the current best estimate; **status** is one of
 On track, At risk, Late, Done. Each weekly update adds a log entry and revises the tables.
@@ -273,3 +273,13 @@ Kevin's decisions, recorded in Turnpoint decision 0019 (accepted 2026-12-13, Tur
 - **Effect on D4:** none on the forecast yet (2028-08-31). D4 still follows D3 (KB, ENCAP console).
   The change removes Turnpoint's own phases from the D4 critical path.
 
+### Update 2027-01-01 — Contested-Logistics-C2 joins AKS
+
+- **Decided (Kevin):** `contested-logistics-c2` becomes an AKS component.
+  [ADR 0017](adr/0017-contested-logistics-c2-joins-aks.md) is **Accepted**: it limits the component to
+  the logistics operator view and gates AKS reliance on live Foundry on ADR 0014.
+- **Decided (Kevin):** the fleet is notional: NCU-S, NCU-M (replacing the MV250) and NCU-L (an unmanned
+  C-130). A Foundry enrollment exists; its tier and limits are still to be recorded.
+- **No change to baseline, forecasts or milestone gates.** Proposed priority: after the D1 inputs.
+- `notional-cargo-fleet` requirements, design and tasks approved in the component repo, including the fuel, range and
+  delivery-accounting corrections the new classes depend on. Foundations (license, CI) still need a spec.
